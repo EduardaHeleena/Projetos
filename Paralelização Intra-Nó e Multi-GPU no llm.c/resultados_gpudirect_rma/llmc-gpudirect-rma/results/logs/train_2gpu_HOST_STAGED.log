@@ -1,0 +1,109 @@
+[RMA-BACKEND] Modo: HOST_STAGED | GPUs: 2 | Threshold: 65536 B | ProfileComm: 0
++-----------------------+----------------------------------------------------+
+| Parameter             | Value                                              |
++-----------------------+----------------------------------------------------+
+| train data pattern    | llm.c/dev/data/tinyshakespeare/tiny_shakespeare_train.bin |
+| val data pattern      | llm.c/dev/data/tinyshakespeare/tiny_shakespeare_val.bin |
+| output log dir        | NULL                                               |
+| checkpoint_every      | 0                                                  |
+| resume                | 0                                                  |
+| micro batch size B    | 4                                                  |
+| sequence length T     | 512                                                |
+| total batch size      | 4096                                               |
+| LR scheduler          | cosine                                             |
+| learning rate (LR)    | 3.000000e-04                                       |
+| warmup iterations     | 0                                                  |
+| final LR fraction     | 1.000000e+00                                       |
+| weight decay          | 0.000000e+00                                       |
+| skip update lossz     | 0.000000                                           |
+| skip update gradz     | 0.000000                                           |
+| max_steps             | 20                                                 |
+| val_loss_every        | 250                                                |
+| val_max_steps         | 20                                                 |
+| sample_every          | 0                                                  |
+| genT                  | 64                                                 |
+| overfit_single_batch  | 0                                                  |
+| use_master_weights    | enabled                                            |
+| gelu_fusion           | 0                                                  |
+| recompute             | 1                                                  |
++-----------------------+----------------------------------------------------+
+| device                | Tesla T4                                           |
+| peak TFlops           | -1.0                                               |
+| precision             | FP32                                               |
++-----------------------+----------------------------------------------------+
+| weight init method    | llm.c/gpt2_124M.bin                                |
+| max_sequence_length T | 1024                                               |
+| vocab_size V          | 50257                                              |
+| padded_vocab_size Vp  | 50304                                              |
+| num_layers L          | 12                                                 |
+| num_heads NH          | 12                                                 |
+| channels C            | 768                                                |
+| num_parameters        | 124475904                                          |
++-----------------------+----------------------------------------------------+
+| train_num_batches     | 20                                                 |
+| val_num_batches       | 20                                                 |
++-----------------------+----------------------------------------------------+
+| run hellaswag         | no                                                 |
++-----------------------+----------------------------------------------------+
+| Zero Optimization is disabled                                              |
+| num_processes         | 2                                                  |
+| zero_stage            | 0                                                  |
++-----------------------+----------------------------------------------------+
+HellaSwag eval not found at dev/data/hellaswag/hellaswag_val.bin, skipping its evaluation
+You can run `python dev/data/hellaswag.py` to export and use it with `-h 1`.
+num_parameters: 124475904 => bytes: 497903616
+allocated 474 MiB for model parameters
+batch_size B=4 * seq_len T=512 * num_processes=2 and total_batch_size=4096
+=> setting grad_accum_steps=1
+---
+WARNING: Failed to open the tokenizer file gpt2_tokenizer.bin
+The Tokenizer is a new feature added April 14 2024.
+Re-run `python train_gpt2.py` to write it
+---
+allocating 474 MiB for parameter gradients
+---
+WARNING: Failed to open the tokenizer file gpt2_tokenizer.bin
+The Tokenizer is a new feature added April 14 2024.
+Re-run `python train_gpt2.py` to write it
+---
+allocating 1899 MiB for activations
+allocating 474 MiB for AdamW optimizer state m
+allocating 474 MiB for AdamW optimizer state v
+allocating 474 MiB for master copy of params
+device memory usage: 4736 MiB / 14911 MiB
+memory per sequence: 474 MiB
+ -> estimated maximum batch size: 25
+!!!!!!!!
+WARNING:
+- The training sequence length is: T=512 (set with -t)
+- The model's max sequence length is: max_seq_len=1024
+You are attempting to train with a sequence length shorter than the model's max.
+This will lead to unused parameters in the wpe position embedding weights.
+If you know what you're doing you can ignore this warning.
+If you're like ???, you are most likely misconfiguring your training run.
+---> HINT: If you're training GPT-2 use -t 1024. If GPT-3, use -t 2048.
+!!!!!!!!
+val loss 4.622080
+step    1/20 | loss 4.459328 (+nanz)| norm 14.6114 (+nanz)| lr 3.00e-04 | 961.34 ms | -100.0% bf16 MFU | 4261 tok/s
+step    2/20 | loss 4.645215 (+nanz)| norm 13.2876 (+nanz)| lr 3.00e-04 | 849.39 ms | -100.0% bf16 MFU | 4822 tok/s
+step    3/20 | loss 4.040431 (+nanz)| norm 14.1875 (+nanz)| lr 3.00e-04 | 848.99 ms | -100.0% bf16 MFU | 4823 tok/s
+step    4/20 | loss 4.083150 (+nanz)| norm 7.7447 (+nanz)| lr 3.00e-04 | 806.06 ms | -100.0% bf16 MFU | 4914 tok/s
+step    5/20 | loss 3.881248 (+nanz)| norm 6.4476 (+nanz)| lr 3.00e-04 | 821.09 ms | -100.0% bf16 MFU | 4934 tok/s
+step    6/20 | loss 3.954468 (+nanz)| norm 6.1520 (+nanz)| lr 3.00e-04 | 830.58 ms | -100.0% bf16 MFU | 4933 tok/s
+step    7/20 | loss 3.716811 (+nanz)| norm 6.2257 (+nanz)| lr 3.00e-04 | 843.06 ms | -100.0% bf16 MFU | 4919 tok/s
+step    8/20 | loss 3.405382 (+nanz)| norm 5.6303 (+nanz)| lr 3.00e-04 | 844.62 ms | -100.0% bf16 MFU | 4908 tok/s
+step    9/20 | loss 3.884168 (+nanz)| norm 6.6049 (+nanz)| lr 3.00e-04 | 837.82 ms | -100.0% bf16 MFU | 4905 tok/s
+step   10/20 | loss 3.653716 (+nanz)| norm 5.3236 (+nanz)| lr 3.00e-04 | 841.65 ms | -100.0% bf16 MFU | 4900 tok/s
+step   11/20 | loss 3.687877 (+nanz)| norm 5.3826 (+nanz)| lr 3.00e-04 | 845.67 ms | -100.0% bf16 MFU | 4893 tok/s
+step   12/20 | loss 3.548318 (+nanz)| norm 5.2045 (+nanz)| lr 3.00e-04 | 843.19 ms | -100.0% bf16 MFU | 4889 tok/s
+step   13/20 | loss 3.772188 (+nanz)| norm 4.0341 (+nanz)| lr 3.00e-04 | 847.93 ms | -100.0% bf16 MFU | 4882 tok/s
+step   14/20 | loss 3.803280 (+nanz)| norm 3.8452 (+nanz)| lr 3.00e-04 | 855.31 ms | -100.0% bf16 MFU | 4873 tok/s
+step   15/20 | loss 3.442570 (+nanz)| norm 4.8775 (+nanz)| lr 3.00e-04 | 851.70 ms | -100.0% bf16 MFU | 4867 tok/s
+step   16/20 | loss 3.424230 (+nanz)| norm 4.1774 (+nanz)| lr 3.00e-04 | 851.79 ms | -100.0% bf16 MFU | 4861 tok/s
+step   17/20 | loss 3.527439 (+nanz)| norm 4.6171 (+nanz)| lr 3.00e-04 | 854.56 ms | -100.0% bf16 MFU | 4855 tok/s
+step   18/20 | loss 3.529429 (+nanz)| norm 3.6029 (+nanz)| lr 3.00e-04 | 855.43 ms | -100.0% bf16 MFU | 4849 tok/s
+step   19/20 | loss 3.571741 (+nanz)| norm 3.1329 (+nanz)| lr 3.00e-04 | 857.04 ms | -100.0% bf16 MFU | 4844 tok/s
+step   20/20 | loss 3.853645 (+nanz)| norm 3.4629 (+nanz)| lr 3.00e-04 | 851.11 ms | -100.0% bf16 MFU | 4841 tok/s
+val loss 3.727345
+total average iteration time: 844.051816 ms
+[RMA-BACKEND] Chamadas RMA: 2960 | Chamadas NCCL: 0
