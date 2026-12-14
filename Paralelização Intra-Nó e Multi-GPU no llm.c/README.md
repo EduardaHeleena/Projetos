@@ -75,43 +75,23 @@ Em todos os 20 passos do treinamento real do GPT-2 124M, os cinco backends produ
 
 | Validação Numérica (`fig4_corretude_loss.png`) | Throughput e Speedup (`fig3_throughput_speedup.png`) |
 | :---: | :---: |
-| ![Corretude da curva de loss](results/figures/fig4_corretude_loss.png) | ![Throughput e Speedup](results/figures/fig3_throughput_speedup.png) |
+| ![Corretude da curva de loss](ambiente-kaggle-fase-2/results/figures/fig4_corretude_loss.png) | ![Throughput e Speedup](ambiente-kaggle-fase-2/results/figures/fig3_throughput_speedup.png) |
 
 | Latência Log-Log (`fig1_latencia.png`) | Bus Bandwidth no PCIe (`fig2_busbw.png`) |
 | :---: | :---: |
-| ![Latência AllReduce](results/figures/fig1_latencia.png) | ![Largura de Banda Efetiva](results/figures/fig2_busbw.png) |
+| ![Latência AllReduce](ambiente-kaggle-fase-2/results/figures/fig1_latencia.png) | ![Largura de Banda Efetiva](ambiente-kaggle-fase-2/results/figures/fig2_busbw.png) |
 
 | Utilização das GPUs (`fig6a_gpu_util.png`) | Eficiência Energética (`fig6b_energia.png`) |
 | :---: | :---: |
-| ![Utilização média das GPUs](results/figures/fig6a_gpu_util.png) | ![Eficiência Energética](results/figures/fig6b_energia.png) |
+| ![Utilização média das GPUs](ambiente-kaggle-fase-2/results/figures/fig6a_gpu_util.png) | ![Eficiência Energética](ambiente-kaggle-fase-2/results/figures/fig6b_energia.png) |
 
-*Estabilidade (*jitter*) por iteração disponível em [`results/figures/fig7_boxplot_jitter.png`](results/figures/fig7_boxplot_jitter.png).*
+*Estabilidade (*jitter*) por iteração disponível em [`results/figures/fig7_boxplot_jitter.png`](ambiente-kaggle-fase-2/results/figures/fig7_boxplot_jitter.png).*
 
 ---
 
 ## Estrutura do Projeto
 
-```text
-Paralelização Intra-Nó e Multi-GPU no llm.c/
-├── .gitignore
-├── README.md
-├── ppd-notebook.ipynb              # Pipeline reproduzível completo (Kaggle 2× T4)
-├── src/
-│   └── rma_backend.cuh             # Backend MPI-3 RMA GPU-Direct, HOST_STAGED, NCCL e HYBRID
-├── benchmarks/
-│   ├── test_cuda_rma.cu            # Smoke test: cudaDeviceCanAccessPeer + MPI_Put VRAM->VRAM
-│   └── microbench_rma.cu           # Microbenchmark nos 9 tamanhos reais de tensores do GPT-2
-├── scripts/
-│   └── collect_telemetry.py        # Coletor paralelo de telemetria via nvidia-smi (200 ms)
-├── results/
-│   ├── figures/                    # 7 gráficos em 300 DPI (fig1, fig2, fig3, fig4, fig6a, fig6b, fig7)
-│   └── logs/                       # Logs brutos de treino e tabelas CSV consolidadas
-└── docs/
-    ├── Proposta de Trabalho Unificada — Paralelização Intra-Nó e Multi-GPU no llm.c.pdf
-    ├── Paralelização Intra-Nó e Multi-GPU no llm.c.pdf
-    └── Paralelização Intra-Nó e Multi-GPU no llm.c.pptx
-    
-```
+
 
 ---
 
