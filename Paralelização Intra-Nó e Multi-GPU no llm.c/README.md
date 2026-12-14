@@ -91,7 +91,30 @@ Em todos os 20 passos do treinamento real do GPT-2 124M, os cinco backends produ
 
 ## Estrutura do Projeto
 
-
+```text
+Paralelização Intra-Nó e Multi-GPU no llm.c/
+├── README.md
+├── ambiente-fase-1/                              # Frente 1: OpenMP (CPU) e 4 versões CUDA (1 GPU)
+│   └── texto.txt                                 # Espaço reservado para os artefatos da Fase 1
+├── ambiente-kaggle-fase-2/                       # Frente 2: MPI-3 RMA GPU-Direct (2× Tesla T4)
+│   ├── ppd-notebook.ipynb                        # Pipeline reproduzível completo no Kaggle
+│   ├── src/
+│   │   └── rma_backend.cuh                       # Backend MPI-3 RMA, HOST_STAGED, NCCL e HYBRID
+│   ├── benchmarks/
+│   │   ├── test_cuda_rma.cu                      # Smoke test: P2P + MPI_Put direto VRAM->VRAM
+│   │   └── microbench_rma.cu                     # Microbenchmark nos 9 tamanhos de tensores do GPT-2
+│   ├── scripts/
+│   │   └── collect_telemetry.py                  # Coletor paralelo de telemetria via nvidia-smi (200 ms)
+│   └── results/
+│       ├── figures/                              # 7 gráficos em 300 DPI (fig1, fig2, fig3, fig4, fig6a, fig6b, fig7)
+│       └── logs/                                 # Logs de treino (.log), telemetria e tabelas consolidadas (.csv)
+└── docs/
+    ├── Paralelização Intra-Nó e Multi-GPU no llm.c.pptx
+    ├── Proposta de Trabalho Unificada — Paralelização Intra-Nó e Multi-GPU no llm.c.pdf
+    └── artigo/
+        ├── Artigo_PPD.pdf                        # Artigo final compilado no padrão IEEE
+        └── Artigo_PPD.zip                        # Fonte LaTeX (.tex) e figuras para compilação
+```
 
 ---
 
