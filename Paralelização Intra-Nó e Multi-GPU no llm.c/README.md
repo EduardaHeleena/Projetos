@@ -1,13 +1,4 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# Projetos 💡
-
-
-=======
-# GPU-Direct RMA no `karpathy/llm.c`
-=======
 # Paralelização Intra-Nó e Multi-GPU no `karpathy/llm.c`
->>>>>>> 8b52afb (new files add, article and presentation)
 
 Estudo prático e implementação de técnicas de **Programação Paralela e Distribuída (PPD)** aplicadas ao treinamento do modelo **GPT-2 124M** em C e CUDA puros sobre o repositório [`karpathy/llm.c`](https://github.com/karpathy/llm.c).
 
@@ -166,10 +157,4 @@ O fluxo oficial e validado está concentrado em **`ppd-notebook.ipynb`**:
 
 ## Licença
 
-<<<<<<< HEAD
-Código próprio sob licença MIT. O repositório base `karpathy/llm.c` mantém sua licença MIT original.
->>>>>>> 81f7cc0 (Delete file)
-=======
 Código próprio sob licença MIT. O repositório base [`karpathy/llm.c`](https://github.com/karpathy/llm.c) mantém sua licença MIT original.
-
->>>>>>> 8b52afb (new files add, article and presentation)
