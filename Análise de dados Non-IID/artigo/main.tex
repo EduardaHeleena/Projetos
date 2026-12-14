@@ -1,11 +1,8 @@
-\documentclass[11pt, a4paper]{article}
+\documentclass[conference, a4paper]{IEEEtran}
 
-\usepackage[a4paper, margin=2.3cm]{geometry}
-\usepackage{fontspec}
-\usepackage[portuguese, bidi=basic, provide=*]{babel}
-\babelprovide[import, onchar=ids fonts]{portuguese}
-\babelprovide[import, onchar=ids fonts]{english}
-\babelfont{rm}{Noto Sans}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english, portuguese]{babel}
 \usepackage{enumitem}
 \setlist[itemize]{label=-}
 \usepackage{amsmath}
@@ -21,33 +18,34 @@
     urlcolor=blue
 }
 
-\title{\textbf{Como Dados Não-IID Deformam o Espaço Latente: Análise da Geometria de Embeddings, Métricas de Distância e Calibração Probabilística na Detecção de Intrusão Federada Multi-Domínio (CIC-IDS2017 e CSE-CIC-IDS2018)}\\[0.4em]
+\begin{document}
+
+\title{Como Dados Não-IID Deformam o Espaço Latente: Análise da Geometria de Embeddings, Métricas de Distância e Calibração Probabilística na Detecção de Intrusão Federada Multi-Domínio (CIC-IDS2017 e CSE-CIC-IDS2018)\\[0.3em]
 \large \textit{How Non-IID Data Deforms the Latent Space: Analyzing Embedding Geometry, Distance Metrics, and Probability Calibration in Multi-Domain Federated Intrusion Detection}}
 
 \author{
-    \textbf{[Nome do Autor]} \\
-    Programa de Pós-Graduação em Ciência da Computação / Engenharia de Computação \\
-    Disciplina de Reconhecimento de Padrões \\
-    \texttt{[email@instituicao.edu.br]}
+    \IEEEauthorblockN{[Nome do Autor]}
+    \IEEEauthorblockA{
+        Programa de Pós-Graduação em Ciência da Computação / Engenharia de Computação \\
+        Disciplina de Reconhecimento de Padrões \\
+        \texttt{[email@instituicao.edu.br]}
+    }
 }
-
-\date{}
-
-\begin{document}
 
 \maketitle
 
 \begin{abstract}
-\noindent Sistemas de Detecção de Intrusão em Redes (NIDS) baseados em aprendizado profundo dependem de grandes volumes de tráfego rotulado provenientes de múltiplos domínios organizacionais. O Aprendizado Federado (\textit{Federated Learning} -- FL) permite o treinamento colaborativo preservando a privacidade dos fluxos de rede locais; contudo, em cenários reais de cibersegurança, os clientes operam sob severa heterogeneidade estatística (dados Não-IID) e mudanças de domínio temporal e infraestrutural (\textit{domain shift}). Embora a literatura relate a perda de acurácia global de algoritmos como o \texttt{FedAvg}, os efeitos geométricos dessa agregação sobre o espaço latente de características (\textit{deep embeddings}) e sobre a confiabilidade das probabilidades preditas permanecem pouco explorados sob a ótica rigorosa de Reconhecimento de Padrões. Neste trabalho, investiga-se empiricamente e matematicamente como o aprendizado federado Não-IID deforma a geometria do espaço de representação e degrada a calibração probabilística utilizando uma base unificada e harmonizada com $601.393$ fluxos de rede dos conjuntos \textbf{CIC-IDS2017} e \textbf{CSE-CIC-IDS2018} ($d = 68$ atributos comportamentais ativos após filtragem de variância e $C = 7$ macro-classes semânticas de ataque). Avaliam-se partições controladas via distribuição de Dirichlet $\text{Dir}_K(\alpha)$ ($\alpha \in \{1.0, 0.1\}$) e silos naturais inter-anuais ($2017 \leftrightarrow 2018$), quantificando a Razão Discriminante de Fisher ($\text{FDR}$), Coeficiente de Silhueta, Índice de Davies-Bouldin ($\text{DBI}$), Contraste Relativo de Distância ($\text{RC}$), Deriva Latente Inter-Anual e Erro de Calibração Esperado ($\text{ECE}$). Os experimentos comprovam que a divergência de pesos sob heterogeneidade severa ($\alpha = 0.1$) colapsa a camada linear \texttt{Softmax} nativa (reduzindo o $\text{Macro-F1}$ de $0,8800$ para $0,2031$ no \texttt{FedAvg} e $0,3087$ no \texttt{FedProx}), além de multiplicar o erro de calibração $\text{ECE}$ em até $18$ vezes (de $0,0099$ para $0,1795$). Entretanto, demonstra-se que o extrator de \textit{deep embeddings} federado preserva a estrutura topológica de vizinhança local: ao substituir o cabeçalho \texttt{Softmax} enviesado por classificadores clássicos baseados em distância sobre o espaço latente ($\mathbb{R}^{64}$) --- como $k$-NN Euclidiano, Cosseno e Mahalanobis regularizado via estimador de Ledoit-Wolf --- recupera-se o $\text{Macro-F1}$ para a faixa de $0,8450$ a $0,8594$ (+64,9 pontos percentuais de ganho absoluto), enquanto o \textit{Temperature Scaling} reduz consistentemente a descalibração probabilística em todos os regimes federados.
-
-\vspace{0.5em}
-\noindent \textbf{Palavras-chave:} Reconhecimento de Padrões, Aprendizado Federado Não-IID, Geometria de Embeddings, Distância de Mahalanobis, Calibração de Redes Neurais, Detecção de Intrusão (CIC-IDS2017, CSE-CIC-IDS2018).
+Sistemas de Detecção de Intrusão em Redes (NIDS) baseados em aprendizado profundo dependem de grandes volumes de tráfego rotulado provenientes de múltiplos domínios organizacionais. O Aprendizado Federado (\textit{Federated Learning} -- FL) permite o treinamento colaborativo preservando a privacidade dos fluxos de rede locais; contudo, em cenários reais de cibersegurança, os clientes operam sob severa heterogeneidade estatística (dados Não-IID) e mudanças de domínio temporal e infraestrutural (\textit{domain shift}). Embora a literatura relate a perda de acurácia global de algoritmos como o \texttt{FedAvg}, os efeitos geométricos dessa agregação sobre o espaço latente de características (\textit{deep embeddings}) e sobre a confiabilidade das probabilidades preditas permanecem pouco explorados sob a ótica rigorosa de Reconhecimento de Padrões. Neste trabalho, investiga-se empiricamente e matematicamente como o aprendizado federado Não-IID deforma a geometria do espaço de representação e degrada a calibração probabilística utilizando uma base unificada e harmonizada com $601.393$ fluxos de rede dos conjuntos \textbf{CIC-IDS2017} e \textbf{CSE-CIC-IDS2018} ($d = 68$ atributos comportamentais ativos após filtragem de variância e $C = 7$ macro-classes semânticas de ataque). Avaliam-se partições controladas via distribuição de Dirichlet $\text{Dir}_K(\alpha)$ ($\alpha \in \{1.0, 0.1\}$) e silos naturais inter-anuais ($2017 \leftrightarrow 2018$), quantificando a Razão Discriminante de Fisher ($\text{FDR}$), Coeficiente de Silhueta, Índice de Davies-Bouldin ($\text{DBI}$), Contraste Relativo de Distância ($\text{RC}$), Deriva Latente Inter-Anual e Erro de Calibração Esperado ($\text{ECE}$). Os experimentos comprovam que a divergência de pesos sob heterogeneidade severa ($\alpha = 0.1$) colapsa a camada linear \texttt{Softmax} nativa (reduzindo o $\text{Macro-F1}$ de $0,8800$ para $0,2031$ no \texttt{FedAvg} e $0,3087$ no \texttt{FedProx}), além de multiplicar o erro de calibração $\text{ECE}$ em até $18$ vezes (de $0,0099$ para $0,1795$). Entretanto, demonstra-se que o extrator de \textit{deep embeddings} federado preserva a estrutura topológica de vizinhança local: ao substituir o cabeçalho \texttt{Softmax} enviesado por classificadores clássicos baseados em distância sobre o espaço latente ($\mathbb{R}^{64}$) --- como $k$-NN Euclidiano, Cosseno e Mahalanobis regularizado via estimador de Ledoit-Wolf --- recupera-se o $\text{Macro-F1}$ para a faixa de $0,8450$ a $0,8594$ (+64,9 pontos percentuais de ganho absoluto), enquanto o \textit{Temperature Scaling} reduz consistentemente a descalibração probabilística em todos os regimes federados.
 \end{abstract}
 
-\vspace{0.4em}
+\begin{IEEEkeywords}
+Reconhecimento de Padrões, Aprendizado Federado Não-IID, Geometria de Embeddings, Distância de Mahalanobis, Calibração de Redes Neurais, Detecção de Intrusão (CIC-IDS2017, CSE-CIC-IDS2018).
+\end{IEEEkeywords}
+
+\vspace{0.5em}
 \begin{otherlanguage}{english}
 \begin{abstract}
-\noindent Deep learning-based Network Intrusion Detection Systems (NIDS) rely on large volumes of labeled traffic across multiple organizational domains. Federated Learning (FL) enables collaborative model training while preserving local network flow privacy; however, in realistic cybersecurity deployments, clients operate under severe statistical heterogeneity (Non-IID data) and temporal or infrastructural domain shifts. While prior work documents the global accuracy drop of standard aggregation rules such as \texttt{FedAvg}, the geometric deformation of the latent feature space (\textit{deep embeddings}) and the degradation of predictive probability calibration remain underexplored from a classical Pattern Recognition perspective. In this paper, we systematically investigate how Non-IID federated aggregation deforms latent geometry and compromises probability calibration across a unified benchmark of $601,393$ network flows combining \textbf{CIC-IDS2017} and \textbf{CSE-CIC-IDS2018} ($d = 68$ active variance-filtered flow descriptors and $C = 7$ semantic attack macro-classes). Evaluating both Dirichlet partitions $\text{Dir}_K(\alpha)$ ($\alpha \in \{1.0, 0.1\}$) and natural cross-year silos ($2017 \leftrightarrow 2018$), we show that extreme heterogeneity ($\alpha = 0.1$) causes severe \textit{Classifier Head Drift}, collapsing native \texttt{Softmax} $\text{Macro-F1}$ from $0.8800$ (centralized) to $0.2031$ (\texttt{FedAvg}) and $0.3087$ (\texttt{FedProx}), while increasing the Expected Calibration Error ($\text{ECE}$) eighteen-fold (from $0.0099$ to $0.1795$). Crucially, geometric analysis via Fisher Discriminant Ratio ($\text{FDR}$), Silhouette, Davies-Bouldin Index ($\text{DBI}$), and Relative Distance Contrast ($\text{RC}$) reveals that intermediate federated representations preserve local neighborhood structure despite global cluster dispersion. By replacing the biased \texttt{Softmax} head with classical distance-based classifiers on the latent space ($\mathbb{R}^{64}$) --- specifically $k$-NN with Euclidean, Cosine, and Ledoit-Wolf shrinkage-regularized Mahalanobis metrics --- we recover $\text{Macro-F1}$ to $0.8450$--$0.8594$ across all Non-IID regimes, while post-hoc Temperature Scaling systematically mitigates probability miscalibration.
+Deep learning-based Network Intrusion Detection Systems (NIDS) rely on large volumes of labeled traffic across multiple organizational domains. Federated Learning (FL) enables collaborative model training while preserving local network flow privacy; however, in realistic cybersecurity deployments, clients operate under severe statistical heterogeneity (Non-IID data) and temporal or infrastructural domain shifts. While prior work documents the global accuracy drop of standard aggregation rules such as \texttt{FedAvg}, the geometric deformation of the latent feature space (\textit{deep embeddings}) and the degradation of predictive probability calibration remain underexplored from a classical Pattern Recognition perspective. In this paper, we systematically investigate how Non-IID federated aggregation deforms latent geometry and compromises probability calibration across a unified benchmark of $601,393$ network flows combining \textbf{CIC-IDS2017} and \textbf{CSE-CIC-IDS2018} ($d = 68$ active variance-filtered flow descriptors and $C = 7$ semantic attack macro-classes). Evaluating both Dirichlet partitions $\text{Dir}_K(\alpha)$ ($\alpha \in \{1.0, 0.1\}$) and natural cross-year silos ($2017 \leftrightarrow 2018$), we show that extreme heterogeneity ($\alpha = 0.1$) causes severe \textit{Classifier Head Drift}, collapsing native \texttt{Softmax} $\text{Macro-F1}$ from $0.8800$ (centralized) to $0.2031$ (\texttt{FedAvg}) and $0.3087$ (\texttt{FedProx}), while increasing the Expected Calibration Error ($\text{ECE}$) eighteen-fold (from $0.0099$ to $0.1795$). Crucially, geometric analysis via Fisher Discriminant Ratio ($\text{FDR}$), Silhouette, Davies-Bouldin Index ($\text{DBI}$), and Relative Distance Contrast ($\text{RC}$) reveals that intermediate federated representations preserve local neighborhood structure despite global cluster dispersion. By replacing the biased \texttt{Softmax} head with classical distance-based classifiers on the latent space ($\mathbb{R}^{64}$) --- specifically $k$-NN with Euclidean, Cosine, and Ledoit-Wolf shrinkage-regularized Mahalanobis metrics --- we recover $\text{Macro-F1}$ to $0.8450$--$0.8594$ across all Non-IID regimes, while post-hoc Temperature Scaling systematically mitigates probability miscalibration.
 \end{abstract}
 \end{otherlanguage}
 
@@ -96,8 +94,6 @@ As contribuições científicas e experimentais deste artigo sintetizam-se em qu
     \item \textbf{Recuperação de $+64,9$ Pontos Percentuais via Classificadores de Distância no Espaço Latente:} Comprovação de que substituir o cabeçalho \texttt{Softmax} colapsado ($\text{Macro-F1} = 0,2031$ em $\alpha=0.1$) por $k$-NN (Euclidiano, Cosseno e Mahalanobis com regularização de Ledoit-Wolf) sobre os mesmos \textit{deep embeddings} federados eleva o $\text{Macro-F1}$ para $0,8450$--$0,8594$, solucionando a perda de detecção em ataques raros sem necessidade de novo treinamento da rede neural.
 \end{enumerate}
 
----
-
 \section{Fundamentação em Reconhecimento de Padrões e Trabalhos Relacionados}
 
 \subsection{Representação de Características vs. Classificação em Tráfego de Rede}
@@ -121,8 +117,6 @@ No algoritmo padrão \texttt{FedAvg} \cite{mcmahan2017}, cada cliente $k$ otimiz
 
 Estudos sobre a dinâmica interna de redes profundas sob aprendizado federado Não-IID apontam uma assimetria crucial entre as camadas da rede: as camadas iniciais e intermediárias (responsáveis por extrair o \textit{embedding} $\mathbf{z} = f_\theta(\mathbf{x})$) aprendem representações estruturais compartilháveis entre clientes, enquanto a última camada linear de classificação ($g_\phi(\mathbf{z}) = \mathbf{W}_{\phi}\mathbf{z} + \mathbf{b}_{\phi}$) sofre severa rotação e cancelamento destrutivo de pesos durante a agregação no servidor, pois cada cliente ajusta os vetores normais dos hiperplanos apenas para as classes presentes em seu silo local. Este trabalho demonstra experimentalmente esse fenômeno em larga escala no tráfego de rede e utiliza métodos clássicos de Reconhecimento de Padrões para superá-lo.
 
----
-
 \section{Formulação Matemática do Problema e Metodologia Proposta}
 
 \subsection{Espaço de Entrada Unificado e Particionamento Não-IID}
@@ -134,7 +128,10 @@ Para avaliar sistematicamente o impacto da heterogeneidade sobre o conjunto de t
 \begin{enumerate}
     \item \textbf{Particionamento Controlado via Distribuição de Dirichlet $\text{Dir}_K(\alpha)$:} Para cada classe $c \in \{0, \dots, C-1\}$, sorteia-se um vetor de proporções $\mathbf{p}_c = (p_{c,1}, \dots, p_{c,K}) \sim \text{Dir}_K(\alpha \cdot \mathbf{1}_K)$, cuja função densidade de probabilidade é dada por:
     \begin{equation}
-        f(\mathbf{p}_c; \alpha) = \frac{\Gamma(K\alpha)}{\Gamma(\alpha)^K} \prod_{k=1}^{K} p_{c,k}^{\alpha - 1}, \quad \text{com } \sum_{k=1}^{K} p_{c,k} = 1 \text{ e } p_{c,k} \ge 0.
+    \begin{split}
+        f(\mathbf{p}_c; \alpha) &= \frac{\Gamma(K\alpha)}{\Gamma(\alpha)^K} \prod_{k=1}^{K} p_{c,k}^{\alpha - 1}, \\
+        &\text{com } \sum_{k=1}^{K} p_{c,k} = 1 \text{ e } p_{c,k} \ge 0.
+    \end{split}
     \end{equation}
     Avaliam-se dois níveis contrastantes: $\alpha = 1.0$ (heterogeneidade moderada, na qual a maioria dos clientes observa múltiplas classes em proporções variadas) e $\alpha = 0.1$ (heterogeneidade extrema Não-IID, na qual cada cliente detém quase exclusivamente uma ou duas classes).
 
@@ -145,13 +142,19 @@ Para avaliar sistematicamente o impacto da heterogeneidade sobre o conjunto de t
 
 A arquitetura neural profunda adotada, denominada \texttt{TabularPatternRecognitionNet}, é parametrizada por $\mathbf{w} = (\theta, \phi)$ e decomposta explicitamente em:
 \begin{equation}
-    \mathbf{z}_i = f_\theta(\mathbf{x}_i) \in \mathbb{R}^{m}, \qquad \mathbf{u}_i = g_\phi(\mathbf{z}_i) = \mathbf{W}_{\phi}\mathbf{z}_i + \mathbf{b}_{\phi} \in \mathbb{R}^{C},
+\begin{aligned}
+    \mathbf{z}_i &= f_\theta(\mathbf{x}_i) \in \mathbb{R}^{m}, \\
+    \mathbf{u}_i &= g_\phi(\mathbf{z}_i) = \mathbf{W}_{\phi}\mathbf{z}_i + \mathbf{b}_{\phi} \in \mathbb{R}^{C},
+\end{aligned}
 \end{equation}
 onde $f_\theta: \mathbb{R}^{68} \to \mathbb{R}^{64}$ é um extrator de características composto por bloco de entrada denso ($68 \to 256$), bloco residual ($256 \to 256 \to 256$), projeção latente ($256 \to 128 \to 64$), ativações $\text{SiLU}(x) = x \cdot \sigma(x)$, \textit{Dropout} ($p=0,15$) e normalização em lote sem rastreamento de estatísticas móveis globais (\texttt{track\_running\_stats=False}), prevenindo a corrupção de buffers estatísticos entre silos Não-IID. O vetor $\mathbf{u}_i$ contém os logits pré-ativação e $\hat{\mathbf{p}}_i = \text{Softmax}(\mathbf{u}_i)$ fornece as probabilidades preditas.
 
 Em cada rodada de comunicação $r \in \{1, \dots, R\}$, o servidor transmite o estado global $\mathbf{w}^{(r)}$ aos $K$ clientes. Cada cliente $k$ minimiza localmente a função objetivo regularizada sobre seus $n_k = |\mathcal{D}_k|$ exemplos durante $E$ épocas locais:
 \begin{equation}
-    \min_{\mathbf{w}_k} \mathcal{J}_k\left(\mathbf{w}_k; \mathbf{w}^{(r)}\right) = \frac{1}{n_k} \sum_{(\mathbf{x}_i, y_i) \in \mathcal{D}_k} \mathcal{L}_{\text{CE}}\left(g_\phi(f_\theta(\mathbf{x}_i)), y_i\right) + \frac{\mu}{2} \left\Vert \mathbf{w}_k - \mathbf{w}^{(r)} \right\Vert_2^2,
+\begin{split}
+    \min_{\mathbf{w}_k} \mathcal{J}_k\left(\mathbf{w}_k; \mathbf{w}^{(r)}\right) &= \frac{1}{n_k} \sum_{(\mathbf{x}_i, y_i) \in \mathcal{D}_k} \mathcal{L}_{\text{CE}}\left(g_\phi(f_\theta(\mathbf{x}_i)), y_i\right) \\
+    &\quad + \frac{\mu}{2} \left\Vert \mathbf{w}_k - \mathbf{w}^{(r)} \right\Vert_2^2,
+\end{split}
 \end{equation}
 onde $\mathcal{L}_{\text{CE}}$ é a perda de entropia cruzada multiclasse. Quando $\mu = 0$, recupera-se o algoritmo \textbf{\texttt{FedAvg}} \cite{mcmahan2017}; quando $\mu = 0,05$, obtém-se o algoritmo \textbf{\texttt{FedProx}} \cite{li2020}. Ao término da rodada, o servidor agrega os parâmetros ponderados pelo volume amostral de cada cliente:
 \begin{equation}
@@ -193,7 +196,10 @@ Seja $\mathbf{Z}_{\text{test}} = [\mathbf{z}_1, \dots, \mathbf{z}_{N_{\text{test
 
 Particionando o intervalo de confiança $[0, 1]$ em $M = 15$ subintervalos uniformes $B_1, \dots, B_M$, avaliam-se o \textbf{Erro de Calibração Esperado ($\text{ECE}$)} e o \textbf{\textit{Brier Score} Multiclasse ($\text{BS}$)} \cite{guo2017}:
 \begin{equation}
-    \text{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{N_{\text{test}}} \left\vert \text{acc}(B_m) - \text{conf}(B_m) \right\vert, \qquad \text{BS} = \frac{1}{N_{\text{test}}} \sum_{i=1}^{N_{\text{test}}} \sum_{c=0}^{C-1} \left( \hat{p}_{i,c} - \mathbb{I}(y_i = c) \right)^2.
+\begin{aligned}
+    \text{ECE} &= \sum_{m=1}^{M} \frac{|B_m|}{N_{\text{test}}} \left\vert \text{acc}(B_m) - \text{conf}(B_m) \right\vert, \\
+    \text{BS} &= \frac{1}{N_{\text{test}}} \sum_{i=1}^{N_{\text{test}}} \sum_{c=0}^{C-1} \left( \hat{p}_{i,c} - \mathbb{I}(y_i = c) \right)^2.
+\end{aligned}
 \end{equation}
 
 Para mitigar a descalibração dos logits globais $\mathbf{u}_i$, otimiza-se a temperatura escalar $T^* > 0$ na partição de validação minimizando a log-verossimilhança negativa (NLL):
@@ -209,12 +215,13 @@ Após o treinamento federado, congela-se o extrator $f_{\theta^{(R)}}(\mathbf{x}
     \item \textbf{$k$-NN com Distância de Cosseno ($k=7$):} $D_{\text{Cos}}(\mathbf{u}, \mathbf{v}) = 1 - \frac{\mathbf{u}^T \mathbf{v}}{\Vert \mathbf{u} \Vert_2 \Vert \mathbf{v} \Vert_2}$.
     \item \textbf{$k$-NN com Distância de Mahalanobis Regularizada via Ledoit-Wolf ($k\text{-NN}_{\text{Maha-LW}}$):} Estima-se a matriz de covariância regularizada por encolhimento analítico ótimo $\hat{\mathbf{\Sigma}}_{\text{LW}} = (1 - \lambda^*) \mathbf{S} + \lambda^* \frac{\text{Tr}(\mathbf{S})}{m} \mathbf{I}_m$ \cite{ledoit2004} e aplica-se a transformação de branqueamento espectral $\mathbf{W}_{\text{LW}} = \mathbf{V} \mathbf{\Lambda}^{1/2} \mathbf{V}^T$ (onde $\hat{\mathbf{\Sigma}}_{\text{LW}}^{-1} = \mathbf{V} \mathbf{\Lambda} \mathbf{V}^T$), computando-se a distância de Mahalanobis exata:
     \begin{equation}
-        D_{\text{Maha-LW}}(\mathbf{u}, \mathbf{v}) = \sqrt{(\mathbf{u} - \mathbf{v})^T \hat{\mathbf{\Sigma}}_{\text{LW}}^{-1} (\mathbf{u} - \mathbf{v})} = \left\Vert \mathbf{W}_{\text{LW}}\mathbf{u} - \mathbf{W}_{\text{LW}}\mathbf{v} \right\Vert_2.
+    \begin{split}
+        D_{\text{Maha-LW}}(\mathbf{u}, \mathbf{v}) &= \sqrt{(\mathbf{u} - \mathbf{v})^T \hat{\mathbf{\Sigma}}_{\text{LW}}^{-1} (\mathbf{u} - \mathbf{v})} \\
+        &= \left\Vert \mathbf{W}_{\text{LW}}\mathbf{u} - \mathbf{W}_{\text{LW}}\mathbf{v} \right\Vert_2.
+    \end{split}
     \end{equation}
     \item \textbf{SVM com Kernel RBF Balanceado:} Classificador de margem máxima não linear com penalidade $C_{\text{SVM}} = 2,0$ e pesos inversamente proporcionais às frequências das classes.
 \end{enumerate}
-
----
 
 \section{Engenharia de Dados e Configuração Experimental (CIC-IDS2017 + 2018)}
 
@@ -222,7 +229,7 @@ Após o treinamento federado, congela-se o extrator $f_{\theta^{(R)}}(\mathbf{x}
 
 Foram processados integralmente $8$ arquivos CSV do conjunto \textbf{CIC-IDS2017} (\texttt{2017\_1.csv} a \texttt{2017\_8.csv}) e $9$ arquivos CSV do conjunto \textbf{CSE-CIC-IDS2018} (\texttt{2018\_1.csv} a \texttt{2018\_9.csv}). A Tabela~\ref{tab:feature_mapping} apresenta exemplos do mapeamento aplicado para converter a nomenclatura abreviada do \texttt{CICFlowMeter} de 2018 para o padrão canônico de 2017.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \caption{Exemplos do mapeamento de harmonização de atributos entre o CSE-CIC-IDS2018 e o espaço canônico do CIC-IDS2017.}
 \label{tab:feature_mapping}
@@ -243,11 +250,11 @@ Foram processados integralmente $8$ arquivos CSV do conjunto \textbf{CIC-IDS2017
 \texttt{Fwd Act Data Pkts} & \texttt{act\_data\_pkt\_fwd} & Pacotes contendo payload TCP efetivo na direção direta \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 Após a remoção de cabeçalhos repetidos no interior dos arquivos de 2018, expurgo de linhas com valores \texttt{NaN} ou \texttt{Infinity}, exclusão de colunas duplicadas (\texttt{Fwd Header Length.1}) e subamostragem estratificada (limite de $35.000$ registros por arquivo preservando integralmente as classes minoritárias), obteve-se um dataset consolidado com exatamente \textbf{$N = 601.393$ fluxos de rede}. Dos $77$ atributos comportamentais canônicos, $9$ colunas apresentaram variância nula ($\text{Var}(X_j) \le 10^{-8}$, tais como flags de urgência e contadores \textit{bulk} zerados) e foram automaticamente descartadas, resultando na dimensionalidade de entrada efetiva de \textbf{$d = 68$ atributos numéricos ativos} distribuídos nas $C = 7$ macro-classes da Tabela~\ref{tab:attack_taxonomy}.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \caption{Unificação semântica das famílias de tráfego e ataques entre o CIC-IDS2017 e o CSE-CIC-IDS2018 ($N = 601.393$ amostras totais).}
 \label{tab:attack_taxonomy}
@@ -265,11 +272,9 @@ Após a remoção de cabeçalhos repetidos no interior dos arquivos de 2018, exp
 6 & \texttt{Infiltration\_Recon} & \texttt{Infiltration}, \texttt{PortScan} & \texttt{Infilteration} (grafia original do dataset) \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 O conjunto de $601.393$ exemplos foi particionado de forma estratificada pelo par $(\text{Classe}, \text{Ano})$ em $70\%$ para treinamento ($420.975$ fluxos), $15\%$ para validação e ajuste de temperatura ($90.209$ fluxos) e $15\%$ para teste final ($90.209$ fluxos). Os experimentos foram executados em acelerador gráfico NVIDIA T4 (\texttt{CUDA}) com $K = 10$ clientes federados, $R = 10$ rodadas de comunicação global, $E = 2$ épocas locais por rodada, lote de tamanho $128$ e taxa de aprendizado $\eta = 0,005$.
-
----
 
 \section{Resultados Experimentais e Discussão}
 
@@ -277,7 +282,7 @@ O conjunto de $601.393$ exemplos foi particionado de forma estratificada pelo pa
 
 A Tabela~\ref{tab:geometry_results} apresenta as métricas geométricas do espaço de \textit{embeddings} ($\mathbb{R}^{64}$) extraídas sobre a partição de teste unificada ($2017 + 2018$) para o modelo centralizado (\textit{Upper Bound}) e para os seis cenários federados.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \caption{Impacto da heterogeneidade Não-IID sobre a geometria do espaço de \textit{embeddings} ($\mathbb{R}^{64}$) e deriva inter-anual ($2017 \leftrightarrow 2018$) nos $90.209$ fluxos de teste.}
 \label{tab:geometry_results}
@@ -298,7 +303,7 @@ A Tabela~\ref{tab:geometry_results} apresenta as métricas geométricas do espa�
 \texttt{Natural\_Silos\_2017\_2018} & \texttt{FedProx} ($\mu=0,05$) & 0,2171 & 0,0445 & 2,0724 & 65,0333 & 4,1501 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \textbf{Discussão Geométrica ($\mathcal{H}_1$):} Os resultados da Tabela~\ref{tab:geometry_results} revelam três fenômenos geométricos fundamentais do aprendizado federado sobre dados de segurança:
 \begin{enumerate}
@@ -311,7 +316,7 @@ A Tabela~\ref{tab:geometry_results} apresenta as métricas geométricas do espa�
 
 A Tabela~\ref{tab:calibration_results} expõe o impacto da heterogeneidade Não-IID sobre a confiabilidade probabilística da camada \texttt{Softmax} global, medida pelo $\text{ECE}$ (antes e após o escalonamento de temperatura $T^*$) e pelo \textit{Brier Score} multiclasse.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \caption{Auditoria de calibração probabilística ($\text{ECE}$ pré e pós-\textit{Temperature Scaling} e \textit{Brier Score}) e desempenho da camada \texttt{Softmax} nativa.}
 \label{tab:calibration_results}
@@ -332,7 +337,7 @@ A Tabela~\ref{tab:calibration_results} expõe o impacto da heterogeneidade Não-
 \texttt{Natural\_Silos\_2017\_2018} & \texttt{FedProx} & 0,3151 & 0,2873 & 0,1733 & 0,1523 & 0,3748 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \textbf{Discussão sobre Calibração ($\mathcal{H}_2$):} Os dados da Tabela~\ref{tab:calibration_results} confirmam de maneira contundente a Hipótese $\mathcal{H}_2$:
 \begin{itemize}
@@ -345,7 +350,7 @@ A Tabela~\ref{tab:calibration_results} expõe o impacto da heterogeneidade Não-
 
 A Tabela~\ref{tab:hybrid_classifiers} apresenta o resultado central deste artigo: a comparação direta entre o cabeçalho \texttt{Softmax} nativo da rede federada e os classificadores clássicos de Reconhecimento de Padrões ($k$-NN Euclidiano, $k$-NN Cosseno, $k$-NN Mahalanobis regularizado via Ledoit-Wolf e SVM com kernel RBF) operando sobre os \textit{deep embeddings} $\mathbf{z} \in \mathbb{R}^{64}$ extraídos exatamente dos mesmos modelos.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \caption{Comparação de desempenho ($\text{Macro-F1}$) entre o cabeçalho \texttt{Softmax} nativo e classificadores clássicos de Reconhecimento de Padrões aplicados sobre os \textit{deep embeddings} federados ($\mathbb{R}^{64}$).}
 \label{tab:hybrid_classifiers}
@@ -366,7 +371,7 @@ A Tabela~\ref{tab:hybrid_classifiers} apresenta o resultado central deste artigo
 \texttt{Natural\_Silos\_2017\_2018} & \texttt{FedProx} & 0,3151 & \textbf{0,8577} & 0,8542 & 0,8503 & 0,7271 & \textbf{$+0,5426$} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \textbf{Discussão sobre Reconhecimento de Padrões no Espaço Latente ($\mathcal{H}_3$):} Os números da Tabela~\ref{tab:hybrid_classifiers} fornecem uma comprovação empírica expressiva da Hipótese $\mathcal{H}_3$ e estabelecem a principal descoberta científica deste trabalho:
 \begin{enumerate}
@@ -374,8 +379,6 @@ A Tabela~\ref{tab:hybrid_classifiers} apresenta o resultado central deste artigo
     \item \textbf{Invariância Quase-Completa do Extrator Federado:} Observe que, enquanto o $\text{Macro-F1}$ do cabeçalho \texttt{Softmax} oscila violentamente entre $0,2031$ e $0,8800$ dependendo do grau de heterogeneidade Não-IID, o desempenho sobre os \textit{deep embeddings} usando $k$-NN permanece notavelmente estável entre \textbf{$0,8450$ e $0,8847$} em absolutamente todos os regimes! Mesmo nos silos naturais contendo mudança de domínio temporal entre 2017 e 2018, o $k$-NN Euclidiano ($0,8594$) e o $k$-NN Mahalanobis-LW ($0,8569$) ficam a apenas $2,5$ pontos percentuais do modelo centralizado ideal ($0,8847$).
     \item \textbf{Comparação entre Métricas de Distância ($L_2$, Cosseno e Mahalanobis-LW) e SVM:} As três métricas de distância no $k$-NN ($k=7$) superam amplamente tanto o cabeçalho linear \texttt{Softmax} quanto o classificador global SVM-RBF ($0,7199$--$0,7475$ nos regimes federados). Isso ocorre porque, conforme demonstrado na Tabela~\ref{tab:geometry_results} pela queda do $\text{FDR}$ e aumento do $\text{DBI}$, cada classe passa a exibir estrutura multimodal (múltiplos sub-clusters locais induzidos pelos silos de 2017 e 2018). Classificadores locais baseados em vizinhança ($k$-NN) adaptam-se naturalmente a variedades multimodais sem exigir conectividade convexa global. A distância Euclidiana ($0,8522$--$0,8847$), a distância de Mahalanobis regularizada por Ledoit-Wolf ($0,8450$--$0,8807$) e a distância de Cosseno ($0,8473$--$0,8730$) apresentam desempenhos altamente competitivos e consistentes, confirmando que a regularização espectral de Ledoit-Wolf elimina completamente o risco de singularidade matricial em $\mathbb{R}^{64}$.
 \end{enumerate}
-
----
 
 \section{Conclusão e Trabalhos Futuros}
 
