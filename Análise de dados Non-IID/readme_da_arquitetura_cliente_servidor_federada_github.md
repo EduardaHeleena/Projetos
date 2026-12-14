@@ -8,27 +8,7 @@ Diferentemente de simulações puramente em memória, cada **Cliente Federado** 
 
 ## 1. Visão Geral da Arquitetura de Rede
 
-```text
-+-----------------------------------------------------------------------------------+
-|                     SERVIDOR CENTRAL DE AGREGAÇÃO (TCP :9095)                     |
-|  1. Escuta conexões TCP/IP dos K Clientes (SOCs / Sub-redes / Filiais)            |
-|  2. Transmite o estado global w^(r) (Downlink Broadcast)                          |
-|  3. Recebe atualizações locais w_k^(r,E) e agrega via FedAvg / FedProx            |
-|  4. Extrai Deep Embeddings (R^64) e executa k-NN (Euclidiano / Mahalanobis-LW)    |
-+-----------------------------------------+-----------------------------------------+
-                                          |
-                 Protocolo Binário TCP/IP | Cabeçalho 8-Bytes (uint64) + Payload PyTorch
-        +---------------------------------+---------------------------------+
-        |                                 |                                 |
-        v                                 v                                 v
-+-----------------------+       +-----------------------+       +-----------------------+
-|   PROCESSO CLIENTE 0  |       |   PROCESSO CLIENTE 1  |       |  PROCESSO CLIENTE K-1 |
-|  Silo Privado:        |       |  Silo Privado:        |       |  Silo Privado:        |
-|  `client_0.pt`        |       |  `client_1.pt`        |       |  `client_{K-1}.pt`    |
-|  Treino SGD + Proximal|       |  Treino SGD + Proximal|       |  Treino SGD + Proximal|
-|  Zero Raw Data Leak   |       |  Zero Raw Data Leak   |       |  Zero Raw Data Leak   |
-+-----------------------+       +-----------------------+       +-----------------------+
-```
+\\ imagem da pasta images/diagrama
 
 ### Principais Características de Engenharia e Segurança
 * **Isolamento Físico de Shards (Zero Data Leakage):** Os dados brutos de tráfego de cada cliente são particionados em arquivos independentes (`federated_shards/client_k.pt`). Nenhum processo cliente tem acesso aos arquivos dos demais clientes ou ao conjunto de teste do servidor.
