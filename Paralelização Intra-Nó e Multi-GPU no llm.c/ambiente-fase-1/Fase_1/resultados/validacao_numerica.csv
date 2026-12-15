@@ -1,0 +1,6 @@
+Implementacao,Erro_out,Erro_mean,Erro_rstd,Validacao
+OpenMP 1 thread,0.0,0.0,0.0,OK
+OpenMP 2 threads,0.0,0.0,0.0,OK
+OpenMP 4 threads,0.0,0.0,0.0,OK
+CUDA V1,0.0,0.0,0.0,OK
+CUDA V2,1.43051e-06,2.83122e-07,9.53674e-07,OK

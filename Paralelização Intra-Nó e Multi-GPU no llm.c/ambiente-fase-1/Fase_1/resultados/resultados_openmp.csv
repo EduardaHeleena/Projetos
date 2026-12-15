@@ -1,0 +1,5 @@
+Implementacao,Threads,Tempo_s,Speedup,Erro_maximo
+Sequencial,1,0.00133,1.0,0
+OpenMP,1,0.00136,0.978,0
+OpenMP,2,0.000841,1.581,0
+OpenMP,4,0.000842,1.58,0
